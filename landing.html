@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account Security Center</title>
+    <link rel="stylesheet" href="landing_style.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <div class="header">
+          <div class="logo">Account Security Center</div>
+          <div class="alert">Training simulation — do <strong>not</strong> enter real credentials.</div>
+        </div>
+        <div class="content">
+          <div class="signin">
+            <h2>Verify your recent activity</h2>
+            <div class="field">
+              <label>Email</label>
+              <input id="email" type="text" placeholder="you@example.com" autocomplete="off">
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <input id="pwd" type="password" placeholder="Password" autocomplete="off">
+            </div>
+            <button id="submit">Sign in</button>
+            <span id="ok" class="ok">Thanks — recorded!</span>
+            <p class="muted">Never reuse passwords. Open a new tab and go to the official site instead of clicking links in unexpected emails.</p>
+            <div id="edu" class="edu callout" role="alert" aria-live="polite">
+              <p><strong>Good catch!</strong> This is a <em>phishing awareness simulation</em>. No data was stored.</p>
+              <ul class="tips">
+                <li>Hover links to preview domains. This page uses a training domain. Real services use their own official domains.</li>
+                <li>Watch for <span class="red">urgency</span> like "suspicious login detected." Attackers try to rush you.</li>
+                <li>Check the sender's address and DKIM/DMARC indicators in your email client.</li>
+                <li>Use multi‑factor authentication (MFA) and password managers.</li>
+                <li>Report suspicious emails using your organization's "Report phishing" button.</li>
+              </ul>
+              <p class="muted">To verify your account safely, type the site address yourself or use a saved bookmark.</p>
+            </div>
+          </div>
+          <aside class="aside">
+            <span class="pill">Scenario</span>
+            <h3>"Suspicious login from new location"</h3>
+            <ul class="tips">
+              <li><strong>From:</strong> training mailbox in your domain (not consumer email).</li>
+              <li><strong>Subject:</strong> [Simulation] Security alert: New sign‑in to your account</li>
+              <li><strong>Red flags we planted:</strong> generic greeting, vague location, call‑to‑action button, non‑official domain.</li>
+              <li><strong>What we track:</strong> only the fact that you clicked and opened this page (via <span class="copy">?uid=</span> in the URL). No credentials.</li>
+            </ul>
+            <div class="callout">
+              <strong>Privacy:</strong> This page runs entirely in your browser and does not send any entered text anywhere.
+            </div>
+          </aside>
+        </div>
+        <div class="foot">Training ID: <span id="tid"></span> • © Your Organization</div>
+      </div>
+    </div>
+    <script>
+      const qs = new URLSearchParams(location.search);
+      const uid = qs.get("uid") || "ANON";
+      document.getElementById("tid").textContent = "SIM-" + new Date().toISOString().replace(/[-:T.Z]/g,"").slice(0,12) + "-" + uid;
+      const submit = document.getElementById("submit");
+      const edu = document.getElementById("edu");
+      const ok = document.getElementById("ok");
+      submit.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.getElementById("email").value = "";
+        document.getElementById("pwd").value = "";
+        edu.classList.add("show");
+        ok.classList.add("show");
+        alert("This was a safe training exercise. No data was collected.");
+      });
+    </script>
+  </body>
+</html>
